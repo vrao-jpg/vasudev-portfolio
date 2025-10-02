@@ -91,7 +91,7 @@ export const SKILLS_DATA = [
 ];
 
 export const RESUME_URL =
-  "https://drive.google.com/file/d/17R4_dvkN-y5kaiqLekbutyCPZOlloZM2/view?usp=sharing";
+  "https://drive.google.com/file/d/1xpsRR8ry6G649xxbc8Q1t72fT1chNibP/view?usp=sharing";
 
 export const PORTFOLIO_URL = "https://vasudev-portfolio.netlify.app";
 

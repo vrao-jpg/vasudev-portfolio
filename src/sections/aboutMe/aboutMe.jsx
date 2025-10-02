@@ -22,7 +22,7 @@ function AboutMe() {
           <img src={myPic} alt="Vasudev pic" className="imageStyle" />
           <div className="marginTop30 nameStyle">Vasudev Rao</div>
           <div className="nameStyle">(He/His/Him)</div>
-          <div className="designation">Frontend Developer</div>
+          <div className="designation">Senior Frontend Developer</div>
         </div>
         <div className="marginTop30">
           <Button onClick={mailTo}>Email Me</Button>
