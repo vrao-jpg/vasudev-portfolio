@@ -4,100 +4,65 @@ export const SIH_AWARD_URL =
 export const EXPERIENCE_AND_EDUCATION_DATA = [
   {
     id: 1,
-    year: "2023",
-    heading: "Software Engineer 3",
+    year: "APR 2026 — PRESENT",
+    heading: "Senior Software Engineer",
     subHeading: "Walmart Global Tech India",
     description:
-      "Currently working on building platform which provides business in-depth analysis and control of sales and operation, while leveraging my expertise in frontend development to ensure seamless user interactions and a visually compelling interface.",
+      "Leading frontend-heavy development of enterprise-scale sales and operations platforms, partnering across design and backend teams to deliver accessible, high-performance experiences. Contributing to Java-based services and architectural decisions in the same organization.",
   },
   {
     id: 2,
-    year: "2021",
-    heading: "Member of technical staff",
-    subHeading: "Axio (formely Capital float)",
+    year: "2023 — MAR 2026",
+    heading: "Software Engineer 3",
+    subHeading: "Walmart Global Tech India",
     description:
-      "Worked on a web application for fully automated loans built on top of React. Successfully integrated third party services from razorpay, digilocker etc for different loan process like KYC, e-nach and esign. Developed web pages for EMI and dues repayment.",
+      "Built business analysis and sales operations capabilities with React and modern frontend architecture, while integrating Java services and data APIs for secure, scalable workflows.",
   },
   {
     id: 3,
-    year: "2019",
-    heading: "Software Dev Engineer",
-    subHeading: "Sonicwall pvt ltd",
+    year: "2021 — 2023",
+    heading: "Member of Technical Staff",
+    subHeading: "Axio (formerly Capital Float)",
     description:
-      "Created dynamic and user friendly web pages for features like product registration, service activation and product management of products like firmware, gateways and email security. Optimized and decrease site load time of large customer by handling large set of data using indexed DB and local storage.",
+      "Developed automated loan and repayment journeys in React, integrating Razorpay, DigiLocker, e-NACH and e-sign workflows for KYC and disbursement processes.",
   },
   {
     id: 4,
-    year: "2018",
-    heading: "Computer Science and Engineering",
-    subHeading: "Trident academy of tecnology",
+    year: "2019 — 2021",
+    heading: "Software Development Engineer",
+    subHeading: "SonicWall",
     description:
-      "Won best innovation award under ministry of HRD in Smart India Hackathon 2017",
+      "Created dynamic customer-facing pages for product registration, service activation and security product management, improving load times for large customer datasets.",
+  },
+  {
+    id: 5,
+    year: "2018",
+    heading: "Computer Science & Engineering",
+    subHeading: "Trident Academy of Technology",
+    description:
+      "Won the Best Innovation Award under the Ministry of HRD at Smart India Hackathon 2017.",
     link: SIH_AWARD_URL,
   },
 ];
 
 export const SKILLS_DATA = [
-  {
-    id: 1,
-    skillName: "HTML",
-    level: 90,
-  },
-  {
-    id: 2,
-    skillName: "CSS",
-    level: 90,
-  },
-  {
-    id: 3,
-    skillName: "JavaScript",
-    level: 90,
-  },
-  {
-    id: 4,
-    skillName: "React",
-    level: 90,
-  },
-  {
-    id: 5,
-    skillName: "Angular",
-    level: 70,
-  },
-  {
-    id: 6,
-    skillName: "Responsive Design",
-    level: 90,
-  },
-  {
-    id: 7,
-    skillName: "Git",
-    level: 90,
-  },
-  {
-    id: 8,
-    skillName: "Java Basics",
-    level: 60,
-  },
-  {
-    id: 9,
-    skillName: "Spring Boot Basics",
-    level: 60,
-  },
-  {
-    id: 10,
-    skillName: "SQL Basics",
-    level: 60,
-  },
+  { id: 1, skillName: "JavaScript", level: 94 },
+  { id: 2, skillName: "React", level: 95 },
+  { id: 3, skillName: "TypeScript", level: 88 },
+  { id: 4, skillName: "HTML / CSS", level: 96 },
+  { id: 5, skillName: "Java", level: 78 },
+  { id: 6, skillName: "Spring Boot", level: 72 },
+  { id: 7, skillName: "REST APIs", level: 82 },
+  { id: 8, skillName: "Angular", level: 74 },
+  { id: 9, skillName: "SQL", level: 76 },
+  { id: 10, skillName: "Git", level: 90 },
 ];
 
 export const RESUME_URL =
-  "https://drive.google.com/file/d/1xpsRR8ry6G649xxbc8Q1t72fT1chNibP/view?usp=sharing";
+  "https://drive.google.com/file/d/1BUXLsnkXecKB_p2ItNUsiG7J6AN2DAyL/view?usp=sharing";
 
 export const PORTFOLIO_URL = "https://vasudev-portfolio.netlify.app";
-
 export const LINKEDIN_URL = "https://www.linkedin.com/in/vasudevrao123/";
-
 export const GITHUB_URL = "https://github.com/vrao-jpg";
-
 export const INSTAGRAM_URL =
   "https://instagram.com/vasudev_rao__?igshid=OGQ5ZDc2ODk2ZA==";

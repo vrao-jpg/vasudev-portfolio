@@ -1,17 +1,15 @@
 .menuBarContainer {
   position: fixed;
-  top: 0;
-  width: 100%;
-  height: 80px;
-  background-color: white;
+  inset: 0 0 auto 0;
+  height: 72px;
+  z-index: 50;
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  box-sizing: border-box;
-  padding: 0px 50px;
   align-items: center;
-  box-shadow: 0px 8px 24px 0px #e0e0e1;
-  z-index: 1;
+  justify-content: space-between;
+  padding: 0 4.5vw;
+  background: rgba(244, 241, 232, 0.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
 }
 .nameHolder {
   font-size: 18px;
@@ -32,57 +30,133 @@
   border: 3px solid #565656;
   border-radius: 18px;
 }
+.brandMark,
+.menuList button,
+.hamburgerDimension,
+.dropDownContainer button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.brandMark {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0;
+  font-weight: 800;
+}
+
+.brandMark > span:first-child {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--lime);
+  font-size: 13px;
+  letter-spacing: -0.5px;
+}
+
+.brandStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.brandStatus i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #64a94f;
+  box-shadow: 0 0 0 3px rgba(100, 169, 79, 0.12);
+}
+
 .menuList {
   display: flex;
+  align-items: center;
+  gap: 30px;
 }
 
-.menuList div {
-  margin-left: 30px;
-  font-size: 16px;
-  letter-spacing: 1px;
+.menuList button {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 10px 0;
+  font-size: 12px;
   font-weight: 700;
-  cursor: pointer;
-  transition: color 0.3s;
-  color: var(--textColor);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
-.menuList div:hover {
-  color: black;
+
+.menuList button span {
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
 }
-.hamburgerDimension {
+
+.menuList button:hover {
+  color: #5d6c21;
+}
+
+.hamburgerDimension,
+.dropDownContainer {
   display: none;
 }
-.dropDownContainer {
-  position: fixed;
-  top: 80;
-  background-color: white;
-  width: 100%;
-  z-index: 1;
-  box-shadow: 0px 8px 24px 0px #e0e0e1;
-}
 
-.dropDownList div {
-  height: 60px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  border-top: 1px solid #c4c4c4;
-  padding-right: 20px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-@media only screen and (max-width: 1100px) {
+@media (max-width: 760px) {
   .menuBarContainer {
-    padding: 0px 20px;
+    height: 64px;
+    padding: 0 20px;
   }
-  .hamburgerDimension {
-    display: block;
-  }
-  .hamburgerDimension img {
-    cursor: pointer;
-    width: 24px;
-    height: 24px;
+  .brandStatus {
+    display: none;
   }
   .menuList {
     display: none;
+  }
+  .hamburgerDimension {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .hamburgerDimension span {
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 180ms ease;
+  }
+  .hamburgerDimension.isOpen span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+  .hamburgerDimension.isOpen span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+  .dropDownContainer {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px 24px;
+  }
+  .dropDownContainer button {
+    text-align: left;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 22px;
+    font-weight: 700;
   }
 }

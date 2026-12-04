@@ -3,28 +3,41 @@ import { EXPERIENCE_AND_EDUCATION_DATA } from "../../util/constants";
 import "./experienceAndEducation.css";
 import { navigateToPage } from "../../util/util";
 
-function ExperienceAndEducation(props) {
+function ExperienceAndEducation() {
   return (
     <section
       id="ExperienceAndEducation"
       className="experienceEducationContainer"
     >
-      <div className="header">Experience & Education</div>
-      <div className="description">
-        {EXPERIENCE_AND_EDUCATION_DATA.map((data) => (
-          <div key={data.id} className="descriptionList">
-            <div>{data.year}</div>
-            <div>
-              <div className="designation1">{data.heading}</div>
-              <div className="subHeading">{data.subHeading}</div>
-              <div
-                className={`workDescription ${data.link && "linkStyle"}`}
-                onClick={data.link && navigateToPage(data.link)}
+      <aside className="experienceHeading">
+        <div className="sectionIndex">02</div>
+        <h2>
+          Experience
+          <br />
+          <em>& journey</em>
+        </h2>
+      </aside>
+
+      <div className="timeline">
+        {EXPERIENCE_AND_EDUCATION_DATA.map((data, index) => (
+          <article key={data.id} className="timelineItem">
+            <div className="timelineNumber">
+              {String(index + 1).padStart(2, "0")}
+            </div>
+            <div className="timelineYear">{data.year}</div>
+            <div className="timelineContent">
+              <h3>{data.heading}</h3>
+              <h4>{data.subHeading}</h4>
+              <p
+                className={
+                  data.link ? "workDescription linkStyle" : "workDescription"
+                }
+                onClick={data.link ? navigateToPage(data.link) : undefined}
               >
                 {data.description}
-              </div>
+              </p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </section>

@@ -1,60 +1,38 @@
 import React from "react";
-import myPic from "../../assets/IMG-1825.png";
 import "./contactMe.css";
-import linkedinIcon from "../../assets/linkedinIcon.svg";
-import githubIcon from "../../assets/githubIcon.svg";
-import instagramIcon from "../../assets/instagramIcon.svg";
-import { navigateToPage } from "../../util/util";
-import {
-  GITHUB_URL,
-  INSTAGRAM_URL,
-  LINKEDIN_URL,
-  PORTFOLIO_URL,
-} from "../../util/constants";
+import { navigateToPage, mailTo } from "../../util/util";
+import { GITHUB_URL, INSTAGRAM_URL, LINKEDIN_URL } from "../../util/constants";
 
-function ContactMe(props) {
+function ContactMe() {
   return (
-    <section id="ContactMe" className="contactMeSection">
-      <div className="contactMeContainer">
-        <div className="imgContainer">
-          <img src={myPic} alt="Vasudev pic" className="contactImageStyle" />
+    <footer id="ContactMe" className="contactMeSection">
+      <div className="contactKicker">04 / CONTACT</div>
+      <div className="contactMain">
+        <h2>
+          Have a problem?
+          <br />
+          <em>Let’s solve it.</em>
+        </h2>
+        <button className="contactEmail" onClick={mailTo}>
+          <span>vasudevrao822@gmail.com</span>
+          <b>↗</b>
+        </button>
+      </div>
+
+      <div className="contactFooter">
+        <div className="availability">
+          <i /> Open to thoughtful opportunities
         </div>
-        <div className="contactDescription">
-          <div>Reach Out</div>
-          <div>Vasudev Rao</div>
-          <div>vasudevrao822@gmail.com</div>
-          <div>I bring code to Life !</div>
-          <div>CONNECT WITH ME</div>
-          <div>
-            <img
-              className="iconDimension"
-              src={linkedinIcon}
-              alt="linkedin icon"
-              onClick={navigateToPage(LINKEDIN_URL)}
-            />
-            <img
-              className="iconDimension"
-              src={githubIcon}
-              alt="Github icon"
-              onClick={navigateToPage(GITHUB_URL)}
-            />
-            <img
-              className="iconDimension"
-              src={instagramIcon}
-              alt="Instagram icon"
-              onClick={navigateToPage(INSTAGRAM_URL)}
-            />
-          </div>
+        <div className="contactSocials">
+          <button onClick={navigateToPage(LINKEDIN_URL)}>LinkedIn</button>
+          <button onClick={navigateToPage(GITHUB_URL)}>GitHub</button>
+          <button onClick={navigateToPage(INSTAGRAM_URL)}>Instagram</button>
+        </div>
+        <div className="copyright">
+          © {new Date().getFullYear()} Vasudev Rao
         </div>
       </div>
-      <div className="copyright">
-        Handcrafted by&nbsp;
-        <a rel="nonreferrer noreferrer" href={PORTFOLIO_URL}>
-          Vasudev Rao
-        </a>
-        &nbsp;&copy; {new Date().getFullYear()}
-      </div>
-    </section>
+    </footer>
   );
 }
 

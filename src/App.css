@@ -1,7 +1,28 @@
 :root {
-  --lightGray: #e0e0e1;
-  --textColor: #565656;
+  --ink: #171713;
+  --paper: #f7f3ec;
+  --surface: #eae4d8;
+  --lime: #8B7CF6;
+  --muted: #77766f;
+  --line: rgba(23, 23, 19, 0.14);
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 .App {
-  margin-top: 80px;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
 }

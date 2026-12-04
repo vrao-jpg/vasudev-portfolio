@@ -1,57 +1,64 @@
 import React, { useState } from "react";
-import hamburgerIcon from "../../assets/hamburger.svg";
-import closeIcon from "../../assets/closeIcon.svg";
-import logo from "../../assets/logo.png";
 import "./menuBar.css";
 import { scrollIntoViewWithOffset } from "../../util/util";
 
-function MenuBar(props) {
-  const [showHamburger, setShowHamburger] = useState(false);
-  const navigateTo = (id, closeBurger) => () => {
-    if (closeBurger) {
-      setShowHamburger(false);
-    }
-    scrollIntoViewWithOffset(`#${id}`, 40);
+function MenuBar() {
+  const [open, setOpen] = useState(false);
+
+  const navigateTo = (id) => () => {
+    setOpen(false);
+    scrollIntoViewWithOffset(`#${id}`, 72);
   };
 
+  const links = [
+    ["About", "AboutMe"],
+    ["Experience", "ExperienceAndEducation"],
+    ["Stack", "Skill"],
+    ["Contact", "ContactMe"],
+  ];
+
   return (
-    <>
-      <section className="menuBarContainer">
-        <div className="nameHolder">
-          <div>
-            <img src={logo} alt="my logo" />
-          </div>
-          <div>VASUDEV RAO</div>
-        </div>
-        <div className="menuList">
-          <div onClick={navigateTo("AboutMe")}>ABOUT ME</div>
-          <div onClick={navigateTo("ExperienceAndEducation")}>EXPERIENCE</div>
-          <div onClick={navigateTo("Skill")}>SKILLS</div>
-          <div onClick={navigateTo("ContactMe")}>CONTACT</div>
-        </div>
-        <div
-          onClick={() => setShowHamburger(!showHamburger)}
-          className="hamburgerDimension"
-        >
-          <img
-            src={showHamburger ? closeIcon : hamburgerIcon}
-            alt="click to see icon"
-          />
-        </div>
-      </section>
-      {showHamburger && (
-        <section className="dropDownContainer">
-          <div className="dropDownList">
-            <div onClick={navigateTo("AboutMe", true)}>ABOUT ME</div>
-            <div onClick={navigateTo("ExperienceAndEducation", true)}>
-              EXPERIENCE
-            </div>
-            <div onClick={navigateTo("Skill", true)}>SKILLS</div>
-            <div onClick={navigateTo("ContactMe", true)}>CONTACT</div>
-          </div>
-        </section>
+    <header className="menuBarContainer">
+      <button
+        className="brandMark"
+        onClick={navigateTo("AboutMe")}
+        aria-label="Go to home"
+      >
+        <span>VR</span>
+        <span className="brandStatus">
+          <i /> AVAILABLE
+        </span>
+      </button>
+
+      <nav className="menuList" aria-label="Primary navigation">
+        {links.map(([label, id], index) => (
+          <button key={id} onClick={navigateTo(id)}>
+            <span>0{index + 1}</span>
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <button
+        className={`hamburgerDimension ${open ? "isOpen" : ""}`}
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle navigation"
+        aria-expanded={open}
+      >
+        <span />
+        <span />
+      </button>
+
+      {open && (
+        <nav className="dropDownContainer">
+          {links.map(([label, id]) => (
+            <button key={id} onClick={navigateTo(id)}>
+              {label}
+            </button>
+          ))}
+        </nav>
       )}
-    </>
+    </header>
   );
 }
 

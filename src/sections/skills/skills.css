@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   margin-top: 50px;
+  padding: 100px 4.5vw 110px;
+  background: #ebe8dc;
 }
 .skillsHeader {
   font-size: 40px;
@@ -30,6 +32,139 @@
   margin-right: 50px;
   margin-top: 20px;
 }
+.skillsTop {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 6vw;
+  align-items: end;
+}
+.sectionIndex.dark {
+  border-color: var(--line);
+}
+.skillsTitle h2 {
+  margin: 54px 0 0;
+  font-size: clamp(48px, 5vw, 78px);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+.skillsTitle h2 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.codePanel {
+  min-height: 290px;
+  background: #20211d;
+  color: #e9eadf;
+  border-radius: 4px;
+  box-shadow: 20px 20px 0 var(--lime);
+}
+.codeHeader {
+  height: 50px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #9fa193;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+.codeHeader div {
+  display: flex;
+  gap: 6px;
+}
+.codeHeader i {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #77796f;
+  border-radius: 50%;
+}
+.codeHeader i:last-child {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+.codePanel pre {
+  margin: 0;
+  padding: 42px;
+  color: #d8dacd;
+  font-family: "DM Mono", monospace;
+  font-size: clamp(12px, 1.2vw, 16px);
+  line-height: 1.9;
+}
+.skillGroups {
+  margin-top: 72px;
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  border-top: 1px solid var(--line);
+}
+.skillGroup {
+  padding: 28px 40px 0 0;
+}
+.skillGroup + .skillGroup {
+  padding-left: 40px;
+  border-left: 1px solid var(--line);
+}
+.groupLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.groupLabel span {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+.groupLabel b {
+  font-size: 14px;
+}
+.skillList {
+  margin-top: 24px;
+}
+.skillRow {
+  display: grid;
+  grid-template-columns: 120px 1fr 34px;
+  gap: 16px;
+  align-items: center;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+.skillRow div {
+  height: 3px;
+  background: rgba(17, 18, 15, 0.12);
+}
+.skillRow div i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.skillRow strong {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  text-align: right;
+}
+.skillTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.skillTags span {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.skillTags span:first-child {
+  background: var(--lime);
+  border-color: var(--lime);
+}
 @media only screen and (max-width: 1100px) {
   .skillsHeader {
     padding: 40px 20px 0px 20px;
@@ -41,5 +176,38 @@
   }
   .skillProgress .MuiLinearProgress-root {
     height: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .skillsContainer {
+    padding: 72px 20px 80px;
+  }
+  .skillsTop {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .skillsTitle h2 {
+    margin-top: 38px;
+  }
+  .codePanel {
+    box-shadow: 10px 10px 0 var(--lime);
+  }
+  .codePanel pre {
+    padding: 28px 20px;
+  }
+  .skillGroups {
+    grid-template-columns: 1fr;
+  }
+  .skillGroup {
+    padding-right: 0;
+  }
+  .skillGroup + .skillGroup {
+    margin-top: 36px;
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .skillRow {
+    grid-template-columns: 110px 1fr 28px;
   }
 }
